@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lena — A-frame glamping on Zlatibor</title>
+<meta name="description" content="A modern A-frame glamping cabin on Zlatibor for two — terrace hot tub, pine-forest views and a quiet mountain escape. Book your stay.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600&display=swap');
+body { margin: 0; }
+* { box-sizing: border-box; }
+a { color: #8a4a22; text-decoration: none; }
+a:hover { color: #B5541E; }
+::selection { background: #e7c9a8; }
+@keyframes lenaFall { 0% { transform: translateY(-14px); opacity: 0 } 12% { opacity: .95 } 100% { transform: translateY(150px); opacity: 0 } }
+@keyframes lenaPulse { 0%, 100% { transform: scale(1); opacity: .92 } 50% { transform: scale(1.09); opacity: 1 } }
+.lena-flake { position: absolute; top: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 4px rgba(255,255,255,.6); animation: lenaFall 5s linear infinite }
+.lena-sun-core { position: absolute; top: 30px; right: 30px; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #ffe9b0, #f3b84b); box-shadow: 0 0 28px 10px rgba(243,184,75,.45); animation: lenaPulse 4.5s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .lena-flake { animation: none; opacity: .85 } .lena-sun-core { animation: none } }
+</style>
+</head>
+<body>
+<div style="width: 100%; max-width: 100%; background: #F5EFE3; font-family: 'Inter', system-ui, sans-serif; color: #1D1B16; overflow-x: hidden">
+
+  <!-- NAV -->
+  <header style="width: 100%; border-bottom: 1px solid rgba(29,27,22,0.10); background: #F5EFE3">
+    <nav style="max-width: 1180px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+      <a href="#top" style="display: flex; align-items: center; gap: 10px; color: #1D1B16">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 L22 21 H2 Z" stroke="#B5541E" stroke-width="1.6" stroke-linejoin="round"></path><path d="M12 3 L12 21" stroke="#B5541E" stroke-width="1.6"></path></svg>
+        <span style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5px; color: #1D1B16">Lena</span>
+      </a>
+      <div style="flex: 1 1 auto"></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 28px; font-size: 15px; font-weight: 500">
+        <a href="#cabin" style="color: #3c3a33">Cabin</a>
+        <a href="#amenities" style="color: #3c3a33">Amenities</a>
+        <a href="#location" style="color: #3c3a33">Location</a>
+        <a href="#faq" style="color: #3c3a33">FAQ</a>
+        <a href="index.html" style="color: #3c3a33; font-weight: 600">SR</a>
+        <a href="#contact" style="display: inline-block; background: #B5541E; color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 600">Book</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" style="position: relative; width: 100%; min-height: 660px; display: flex; align-items: flex-end">
+    <img src="images/eksterijer.png" alt="Lena A-frame cabin in the pine forest, terrace hot tub at dusk" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,24,19,0.9) 0%, rgba(18,24,19,0.55) 45%, rgba(18,24,19,0.25) 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; top: 14px; right: 18px; width: 140px; height: 150px; overflow: hidden; pointer-events: none; z-index: 2">
+      <div id="seasonWinter" style="display:none">
+        <div style="position: absolute; inset: 0">
+          <span class="lena-flake" style="left: 16px; width: 9px; height: 9px; animation-duration: 4.6s; animation-delay: 0s"></span>
+          <span class="lena-flake" style="left: 40px; width: 4px; height: 4px; animation-duration: 5.4s; animation-delay: 1.2s"></span>
+          <span class="lena-flake" style="left: 66px; width: 8px; height: 8px; animation-duration: 4.1s; animation-delay: .5s"></span>
+          <span class="lena-flake" style="left: 92px; width: 4px; height: 4px; animation-duration: 5.8s; animation-delay: 2s"></span>
+          <span class="lena-flake" style="left: 112px; width: 8px; height: 8px; animation-duration: 4.9s; animation-delay: 1.6s"></span>
+          <span class="lena-flake" style="left: 28px; width: 4px; height: 4px; animation-duration: 6.2s; animation-delay: 2.6s"></span>
+          <span class="lena-flake" style="left: 78px; width: 5px; height: 5px; animation-duration: 5.1s; animation-delay: 3.1s"></span>
+        </div>
+      </div>
+      <div id="seasonSun" style="display:none">
+        <div class="lena-sun-core"></div>
+      </div>
+    </div>
+    <svg viewBox="0 0 520 470" width="400" height="360" aria-hidden="true" style="position: absolute; top: -24px; right: -20px; opacity: 0.30; pointer-events: none; display: none"><g><path d="M470 -10 Q282 211 150 470" stroke="#cdd9c0" stroke-width="2.4" fill="none" stroke-linecap="round"></path><line x1="443" y1="22" x2="424" y2="-9" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="443" y1="22" x2="479" y2="28" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="417" y1="54" x2="396" y2="21" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="417" y1="54" x2="456" y2="60" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="392" y1="87" x2="369" y2="50" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="392" y1="87" x2="434" y2="94" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="367" y1="119" x2="343" y2="81" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="367" y1="119" x2="412" y2="127" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="343" y1="153" x2="317" y2="111" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="343" y1="153" x2="391" y2="161" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="319" y1="186" x2="291" y2="142" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="319" y1="186" x2="371" y2="195" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="296" y1="221" x2="266" y2="174" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="296" y1="221" x2="351" y2="230" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="273" y1="255" x2="242" y2="205" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="273" y1="255" x2="331" y2="265" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="251" y1="290" x2="218" y2="237" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="251" y1="290" x2="312" y2="300" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="230" y1="325" x2="195" y2="270" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="230" y1="325" x2="294" y2="336" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="209" y1="361" x2="173" y2="303" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="209" y1="361" x2="276" y2="372" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="189" y1="397" x2="151" y2="336" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="189" y1="397" x2="259" y2="409" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="169" y1="433" x2="129" y2="370" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="169" y1="433" x2="243" y2="446" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><path d="M500 120 Q371 257 300 430" stroke="#cdd9c0" stroke-width="1.9" fill="none" stroke-linecap="round"></path><line x1="475" y1="148" x2="461" y2="126" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="475" y1="148" x2="501" y2="152" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="451" y1="176" x2="435" y2="151" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="451" y1="176" x2="480" y2="180" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="428" y1="205" x2="410" y2="178" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="428" y1="205" x2="460" y2="210" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="406" y1="235" x2="387" y2="205" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="406" y1="235" x2="442" y2="240" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="386" y1="266" x2="365" y2="233" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="386" y1="266" x2="424" y2="272" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="366" y1="297" x2="343" y2="262" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="366" y1="297" x2="408" y2="303" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="348" y1="329" x2="323" y2="291" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="348" y1="329" x2="393" y2="336" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="331" y1="362" x2="305" y2="322" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="331" y1="362" x2="379" y2="369" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="315" y1="396" x2="287" y2="353" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="315" y1="396" x2="366" y2="403" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line></g></svg>
+    <div style="position: relative; max-width: 1180px; width: 100%; margin: 0 auto; padding: 72px 32px; text-shadow: 0 2px 14px rgba(0,0,0,0.5)">
+      <p style="margin: 0 0 18px; color: #e7c9a8; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Glamping · Zlatibor</p>
+      <h1 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: 60px; line-height: 1.05; color: #FBF8F0; max-width: 720px">An A-frame cabin tucked in the pines of Zlatibor</h1>
+      <p style="margin: 22px 0 0; font-size: 19px; line-height: 1.6; color: rgba(248,244,234,0.9); max-width: 560px">An escape for two — the warmth of wood, mountain air and a sky full of stars, within reach.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px">
+        <a href="#contact" style="display: inline-block; background: #B5541E; color: #fff; padding: 15px 30px; border-radius: 999px; font-size: 16px; font-weight: 600">Book your stay</a>
+        <a href="#gallery" style="display: inline-block; background: rgba(248,244,234,0.12); color: #F8F4EA; border: 1px solid rgba(248,244,234,0.55); padding: 15px 30px; border-radius: 999px; font-size: 16px; font-weight: 600">View gallery</a>
+        <a href="https://wa.me/38125478" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #fff; padding: 15px 28px; border-radius: 999px; font-size: 16px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19l0.8-4.9A7.5 7.5 0 1 1 20 11.5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>WhatsApp</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; color: rgba(248,244,234,0.85); font-size: 14px; font-weight: 500">
+        <span>Zlatibor, Serbia</span>
+        <span style="opacity: 0.5">·</span>
+        <span>Up to 2 guests</span>
+        <span style="opacity: 0.5">·</span>
+        <span>Terrace hot tub</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="cabin" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">About</p>
+        <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; max-width: 460px; color: #1D1B16">Where the mountain meets the quiet</h2>
+        <p style="margin: 24px 0 0; font-size: 17px; line-height: 1.7; color: #4a4639; max-width: 520px">Our A-frame cabin blends clean, modern design with the warmth of natural wood. A floor-to-peak window opens onto the pine forest, and in the evening the terrace becomes the perfect spot to unwind under a starry sky.</p>
+        <p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #4a4639; max-width: 520px">Ideal for a couple looking for a quiet escape from the everyday — in any season.</p>
+      </div>
+      <div style="flex: 1 1 320px; min-width: 0">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+          <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 22px">
+            <div style="font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: #2C4535">2</div>
+            <div style="margin-top: 4px; font-size: 14px; color: #6b6657">guests</div>
+          </div>
+          <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 22px">
+            <div style="font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: #2C4535">1</div>
+            <div style="margin-top: 4px; font-size: 14px; color: #6b6657">sleeping loft</div>
+          </div>
+          <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 22px">
+            <div style="font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: #2C4535">★</div>
+            <div style="margin-top: 4px; font-size: 14px; color: #6b6657">covered terrace</div>
+          </div>
+          <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 22px">
+            <div style="font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: #2C4535">∞</div>
+            <div style="margin-top: 4px; font-size: 14px; color: #6b6657">forest view</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section id="amenities" style="background: #EBE3D3; width: 100%">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px">
+      <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Amenities</p>
+      <h2 style="margin: 0 0 44px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; max-width: 520px; color: #1D1B16">Everything you need for a perfect stay</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13h16v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3Z" stroke="#2C4535" stroke-width="1.6" stroke-linejoin="round"></path><path d="M7 13V7a2 2 0 0 1 2-2" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round"></path><path d="M8 9c1-1 2-1 3 0" stroke="#B5541E" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Terrace hot tub</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A warm outdoor soak with a view of the mountains.</p>
+        </div>
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c2 3 4 4 4 7a4 4 0 0 1-8 0c0-1 .5-2 1-2.5" stroke="#2C4535" stroke-width="1.6" stroke-linejoin="round"></path><path d="M12 13c1 1 1.5 2 1.5 3a1.5 1.5 0 0 1-3 0c0-.6.3-1.2.7-1.6" stroke="#B5541E" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Wood-burning fireplace</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">Warmth and atmosphere for cool mountain evenings.</p>
+        </div>
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round"></path><path d="M8 14.5a3.5 3.5 0 0 1 8 0" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round"></path><circle cx="12" cy="17.5" r="1.3" fill="#B5541E"></circle></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Fast Wi-Fi</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A stable connection for work or a relaxing film.</p>
+        </div>
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#2C4535" stroke-width="1.6"></rect><path d="M8 4v6M8 10h3V4" stroke="#2C4535" stroke-width="1.6"></path><path d="M15 4v7" stroke="#B5541E" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Fully equipped kitchen</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">Everything to cook a meal — from stove to cookware.</p>
+        </div>
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="18" height="7" rx="1.5" stroke="#2C4535" stroke-width="1.6"></rect><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" stroke="#2C4535" stroke-width="1.6"></path><path d="M7 18v2M17 18v2" stroke="#B5541E" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Free parking</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A private spot for your car right by the cabin.</p>
+        </div>
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="11" r="5" stroke="#2C4535" stroke-width="1.6"></circle><path d="M12 16v4" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round"></path><path d="M9 20h6" stroke="#B5541E" stroke-width="1.6" stroke-linecap="round"></path><circle cx="12" cy="11" r="1.5" fill="#B5541E"></circle></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Grill &amp; seating</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">An outdoor corner for gatherings and dinners.</p>
+        </div>
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18l4-6 3 4 2-3 5 5" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="17" cy="7" r="2" stroke="#B5541E" stroke-width="1.6"></circle></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Mountain view</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A panoramic window facing the pine forest.</p>
+        </div>
+
+        <div style="background: #F5EFE3; border-radius: 16px; padding: 26px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="11" rx="1.5" stroke="#2C4535" stroke-width="1.6"></rect><path d="M8 6V5M16 6V5" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round"></path><path d="M12 9v5M9.5 11.5h5" stroke="#B5541E" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Air conditioning</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A comfortable temperature in summer and winter.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Gallery</p>
+    <h2 style="margin: 0 0 40px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; color: #1D1B16">See every corner</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+      <button onclick="openLB(0)" aria-label="Enlarge image: bedroom" style="padding: 0; border: none; background: none; cursor: zoom-in; display: block; width: 100%; min-width: 0; border-radius: 16px; overflow: hidden"><img style="width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover" src="images/spavaca.png" alt="Bedroom — Lena A-frame cabin"></button>
+      <button onclick="openLB(1)" aria-label="Enlarge image: living room" style="padding: 0; border: none; background: none; cursor: zoom-in; display: block; width: 100%; min-width: 0; border-radius: 16px; overflow: hidden"><img style="width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover" src="images/dnevni.png" alt="Living room &amp; kitchen — Lena A-frame cabin"></button>
+      <button onclick="openLB(2)" aria-label="Enlarge image: terrace" style="padding: 0; border: none; background: none; cursor: zoom-in; display: block; width: 100%; min-width: 0; border-radius: 16px; overflow: hidden"><img style="width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover" src="images/terasa.png" alt="Terrace with hot tub — Lena A-frame cabin"></button>
+      <button onclick="openLB(3)" aria-label="Enlarge image: bathroom" style="padding: 0; border: none; background: none; cursor: zoom-in; display: block; width: 100%; min-width: 0; border-radius: 16px; overflow: hidden"><img style="width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover" src="images/kupatilo.png" alt="Bathroom — Lena A-frame cabin"></button>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" style="background: #2C4535; width: 100%; color: #F5EFE3">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 92px 32px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+      <div style="flex: 1 1 400px; min-width: 0">
+        <p style="margin: 0 0 16px; color: #e7c9a8; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Location</p>
+        <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; max-width: 420px; color: #F8F4EA">On Zlatibor, surrounded by nature</h2>
+        <p style="margin: 24px 0 28px; font-size: 17px; line-height: 1.7; color: rgba(245,239,227,0.85); max-width: 500px">The cabin sits in a quiet spot on Zlatibor, a short drive from the center — close enough to everything, yet far enough to hear only the rustle of the pines.</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; color: rgba(245,239,227,0.92)">
+          <li style="display: flex; gap: 12px; align-items: flex-start"><span style="color: #e7c9a8; font-weight: 700">—</span> A few minutes to the center of Zlatibor</li>
+          <li style="display: flex; gap: 12px; align-items: flex-start"><span style="color: #e7c9a8; font-weight: 700">—</span> Close to walking and hiking trails</li>
+          <li style="display: flex; gap: 12px; align-items: flex-start"><span style="color: #e7c9a8; font-weight: 700">—</span> Perfect in every season</li>
+        </ul>
+        <p style="margin: 26px 0 0; font-size: 15px; line-height: 1.6; color: rgba(245,239,227,0.8)">Address: Zlatibor bb, 31315 Čajetina, Serbia</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Zlatibor+bb%2C+31315+%C4%8Cajetina%2C+Srbija" target="_blank" rel="noopener" style="display: inline-block; margin-top: 16px; background: rgba(248,244,234,0.12); color: #F8F4EA; border: 1px solid rgba(248,244,234,0.55); padding: 13px 26px; border-radius: 999px; font-size: 15px; font-weight: 600">View on map</a>
+      </div>
+      <img style="flex: 1 1 360px; min-width: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; display: block; object-fit: cover" src="images/prilaz.png" alt="Lena A-frame cabin — driveway and surroundings">
+    </div>
+  </section>
+
+  <!-- NEARBY -->
+  <section id="nearby" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Nearby</p>
+    <h2 style="margin: 0 0 44px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; max-width: 520px; color: #1D1B16">What to do on Zlatibor</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round"></path><path d="M12 5v3" stroke="#2C4535" stroke-width="1.6"></path><rect x="7" y="8" width="10" height="7" rx="1.5" stroke="#2C4535" stroke-width="1.6"></rect><path d="M8 17v1.6M16 17v1.6" stroke="#B5541E" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Gold Gondola</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A panoramic gondola gliding above the Zlatibor landscape to Tornik.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10c2 1.6 4 1.6 6 0s4-1.6 6 0 3 1.3 3 1.3" stroke="#2C4535" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M3 15c2 1.6 4 1.6 6 0s4-1.6 6 0 3 1.3 3 1.3" stroke="#B5541E" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Zlatibor Lake</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A stroll around the central lake, with cafés and calm by the water.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 19l6-11 3.5 6.5L15 10l6 9z" stroke="#2C4535" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 10.5l1 1.6 1-1" stroke="#B5541E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Tornik</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">Zlatibor's highest peak: skiing in winter, trails and viewpoints in summer.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20v-5a8 8 0 0 1 16 0v5" stroke="#2C4535" stroke-width="1.6" stroke-linecap="round"></path><path d="M10 20v-3a2 2 0 0 1 4 0v3" stroke="#B5541E" stroke-width="1.6"></path></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Stopića Cave</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A well-known cave with a waterfall and travertine pools, close by.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-6 8 6" stroke="#2C4535" stroke-width="1.6" stroke-linejoin="round"></path><path d="M6 10v9h12v-9" stroke="#2C4535" stroke-width="1.6" stroke-linejoin="round"></path><path d="M10 19v-4h4v4" stroke="#B5541E" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Sirogojno Open-Air Museum</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A traditional village museum of old log houses and crafts.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 20c0-4 2-5 4-7s3-4 3-9" stroke="#2C4535" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="1 4"></path><circle cx="8" cy="20" r="1.5" fill="#B5541E"></circle><circle cx="15" cy="4" r="1.5" fill="#B5541E"></circle></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Walking &amp; cycling trails</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">Marked trails through the pine forest, for all ages.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17c1-1 2-1 3-2 1-5 4-7 7-7 1-2 3-3 5-2 -1 1 -2 2 -2 3 2 1 3 3 3 6" stroke="#2C4535" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7 15v3M11 15v3" stroke="#B5541E" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">Dino Park</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">Dinosaur figures in a natural setting — fun for families with kids.</p>
+      </div>
+      <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.7 3.5 3.8.5 -2.8 2.6 .7 3.8L12 14.7 7.9 16.9l.7 -3.8 -2.8 -2.6 3.8 -.5z" stroke="#2C4535" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12" cy="10.5" r="1.3" fill="#B5541E"></circle></svg>
+        <h3 style="margin: 16px 0 6px; font-size: 17px; font-weight: 600; color: #1D1B16">El Paso City</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6b6657">A Wild West theme park — cowboys and a Native American village, 14 km from Zlatibor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RATES / BOOKING -->
+  <section style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
+      <div style="flex: 1 1 380px; min-width: 0">
+        <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Rates &amp; booking</p>
+        <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; max-width: 440px; color: #1D1B16">Book your peace on the mountain</h2>
+        <p style="margin: 22px 0 0; font-size: 17px; line-height: 1.7; color: #4a4639; max-width: 480px">Send us your preferred dates and number of nights — we'll confirm availability as soon as possible.</p>
+      </div>
+      <div style="flex: 1 1 340px; min-width: 0; background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 20px; padding: 32px">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <span style="font-family: 'Fraunces', serif; font-size: 40px; font-weight: 600; color: #1D1B16">€115</span>
+          <span style="font-size: 15px; color: #6b6657">/ night</span>
+        </div>
+        <ul style="margin: 22px 0 26px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #3c3a33">
+          <li style="display: flex; gap: 10px"><span style="color: #B5541E">✓</span> For two guests</li>
+          <li style="display: flex; gap: 10px"><span style="color: #B5541E">✓</span> Linens and towels included</li>
+          <li style="display: flex; gap: 10px"><span style="color: #B5541E">✓</span> Free parking</li>
+          <li style="display: flex; gap: 10px"><span style="color: #B5541E">✓</span> Check-in 2 PM · Check-out 11 AM</li>
+        </ul>
+        <a href="#booking" style="display: block; text-align: center; background: #B5541E; color: #fff; padding: 15px; border-radius: 999px; font-size: 16px; font-weight: 600">Check availability</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING / CALENDAR -->
+  <section id="booking" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Booking</p>
+    <h2 style="margin: 0 0 8px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; color: #1D1B16">Choose your dates</h2>
+    <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4a4639; max-width: 480px">Click your check-in and check-out dates, then send us a request — we'll confirm availability.</p>
+    <div style="max-width: 460px; margin-top: 32px; background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 20px; padding: 24px">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px">
+        <button onclick="calPrev()" aria-label="Previous month" style="width: 40px; height: 40px; border: 1px solid rgba(29,27,22,0.12); background: #fff; border-radius: 10px; cursor: pointer; font-size: 18px; color: #1D1B16">‹</button>
+        <div style="font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: #1D1B16" id="monthLabel"></div>
+        <button onclick="calNext()" aria-label="Next month" style="width: 40px; height: 40px; border: 1px solid rgba(29,27,22,0.12); background: #fff; border-radius: 10px; cursor: pointer; font-size: 18px; color: #1D1B16">›</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px">
+        <div style="text-align: center; font-size: 12px; font-weight: 600; color: #9a9484">Mon</div>
+        <div style="text-align: center; font-size: 12px; font-weight: 600; color: #9a9484">Tue</div>
+        <div style="text-align: center; font-size: 12px; font-weight: 600; color: #9a9484">Wed</div>
+        <div style="text-align: center; font-size: 12px; font-weight: 600; color: #9a9484">Thu</div>
+        <div style="text-align: center; font-size: 12px; font-weight: 600; color: #9a9484">Fri</div>
+        <div style="text-align: center; font-size: 12px; font-weight: 600; color: #9a9484">Sat</div>
+        <div style="text-align: center; font-size: 12px; font-weight: 600; color: #9a9484">Sun</div>
+      </div>
+      <div id="calGrid"></div>
+      <p style="margin: 16px 0 0; font-size: 14px; color: #6b6657" id="calSummary"></p>
+      <p style="margin: 8px 0 0; font-size: 12px; color: #9a9484">Crossed-out dates are booked.</p>
+      <a href="#" id="mailtoBtn" style="display: block; text-align: center; margin-top: 16px; background: #B5541E; color: #fff; padding: 14px; border-radius: 999px; font-size: 16px; font-weight: 600">Send request by email</a>
+      <a href="https://wa.me/38125478" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; background: #25D366; color: #fff; padding: 14px; border-radius: 999px; font-size: 16px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19l0.8-4.9A7.5 7.5 0 1 1 20 11.5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>Message us on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" style="background: #EBE3D3; width: 100%">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px">
+      <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Reviews</p>
+      <h2 style="margin: 0 0 44px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; max-width: 520px; color: #1D1B16">What our guests say</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px">
+
+        <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 28px">
+          <span role="img" aria-label="5 out of 5 stars" style="display: inline-flex; gap: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg></span>
+          <p style="margin: 18px 0 22px; font-size: 16px; line-height: 1.7; color: #3c3a33">"Everything was perfect, from the cabin to the amenities."</p>
+          <div style="font-weight: 600; color: #1D1B16">Saša Mirković</div>
+          <div style="margin-top: 2px; font-size: 14px; color: #6b6657">Belgrade</div>
+        </div>
+
+        <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 28px">
+          <span role="img" aria-label="5 out of 5 stars" style="display: inline-flex; gap: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg></span>
+          <p style="margin: 18px 0 22px; font-size: 16px; line-height: 1.7; color: #3c3a33">"Our first time here and we're already coming back."</p>
+          <div style="font-weight: 600; color: #1D1B16">Milica &amp; Miloš</div>
+          <div style="margin-top: 2px; font-size: 14px; color: #6b6657">Pančevo</div>
+        </div>
+
+        <div style="background: #fff; border: 1px solid rgba(29,27,22,0.08); border-radius: 16px; padding: 28px">
+          <span role="img" aria-label="5 out of 5 stars" style="display: inline-flex; gap: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#B5541E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"></path></svg></span>
+          <p style="margin: 18px 0 22px; font-size: 16px; line-height: 1.7; color: #3c3a33">"Highly recommended — from the nature to the stay."</p>
+          <div style="font-weight: 600; color: #1D1B16">Dana &amp; Igor</div>
+          <div style="margin-top: 2px; font-size: 14px; color: #6b6657">Subotica</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <p style="margin: 0 0 16px; color: #B5541E; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">FAQ</p>
+    <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; line-height: 1.12; color: #1D1B16">Questions and answers</h2>
+    <div style="max-width: 820px; margin-top: 40px; border-top: 1px solid rgba(29,27,22,0.12)">
+      <div style="border-bottom: 1px solid rgba(29,27,22,0.12)">
+        <button onclick="faqToggle(0)" aria-expanded="false" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: none; border: none; padding: 22px 0; cursor: pointer; font: inherit"><span style="font-size: 18px; font-weight: 600; color: #1D1B16">How many guests does the cabin sleep?</span><span aria-hidden="true" style="font-size: 26px; font-weight: 400; color: #B5541E; line-height: 1; flex: none" id="faqSign0">+</span></button>
+        <div id="faqA0" data-open="0" style="display:none"><p style="margin: 0; padding: 0 0 22px; font-size: 16px; line-height: 1.65; color: #4a4639; max-width: 720px">The cabin is designed for two guests.</p></div>
+      </div>
+      <div style="border-bottom: 1px solid rgba(29,27,22,0.12)">
+        <button onclick="faqToggle(1)" aria-expanded="false" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: none; border: none; padding: 22px 0; cursor: pointer; font: inherit"><span style="font-size: 18px; font-weight: 600; color: #1D1B16">What are the check-in and check-out times?</span><span aria-hidden="true" style="font-size: 26px; font-weight: 400; color: #B5541E; line-height: 1; flex: none" id="faqSign1">+</span></button>
+        <div id="faqA1" data-open="0" style="display:none"><p style="margin: 0; padding: 0 0 22px; font-size: 16px; line-height: 1.65; color: #4a4639; max-width: 720px">Check-in is from 2 PM, and check-out is by 11 AM.</p></div>
+      </div>
+      <div style="border-bottom: 1px solid rgba(29,27,22,0.12)">
+        <button onclick="faqToggle(2)" aria-expanded="false" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: none; border: none; padding: 22px 0; cursor: pointer; font: inherit"><span style="font-size: 18px; font-weight: 600; color: #1D1B16">Is parking available?</span><span aria-hidden="true" style="font-size: 26px; font-weight: 400; color: #B5541E; line-height: 1; flex: none" id="faqSign2">+</span></button>
+        <div id="faqA2" data-open="0" style="display:none"><p style="margin: 0; padding: 0 0 22px; font-size: 16px; line-height: 1.65; color: #4a4639; max-width: 720px">Yes, there is free private parking by the cabin.</p></div>
+      </div>
+      <div style="border-bottom: 1px solid rgba(29,27,22,0.12)">
+        <button onclick="faqToggle(3)" aria-expanded="false" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: none; border: none; padding: 22px 0; cursor: pointer; font: inherit"><span style="font-size: 18px; font-weight: 600; color: #1D1B16">Are pets allowed?</span><span aria-hidden="true" style="font-size: 26px; font-weight: 400; color: #B5541E; line-height: 1; flex: none" id="faqSign3">+</span></button>
+        <div id="faqA3" data-open="0" style="display:none"><p style="margin: 0; padding: 0 0 22px; font-size: 16px; line-height: 1.65; color: #4a4639; max-width: 720px">Yes, pets are welcome with prior notice.</p></div>
+      </div>
+      <div style="border-bottom: 1px solid rgba(29,27,22,0.12)">
+        <button onclick="faqToggle(4)" aria-expanded="false" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: none; border: none; padding: 22px 0; cursor: pointer; font: inherit"><span style="font-size: 18px; font-weight: 600; color: #1D1B16">What is the minimum stay?</span><span aria-hidden="true" style="font-size: 26px; font-weight: 400; color: #B5541E; line-height: 1; flex: none" id="faqSign4">+</span></button>
+        <div id="faqA4" data-open="0" style="display:none"><p style="margin: 0; padding: 0 0 22px; font-size: 16px; line-height: 1.65; color: #4a4639; max-width: 720px">The minimum stay is 2 nights.</p></div>
+      </div>
+      <div style="border-bottom: 1px solid rgba(29,27,22,0.12)">
+        <button onclick="faqToggle(5)" aria-expanded="false" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: none; border: none; padding: 22px 0; cursor: pointer; font: inherit"><span style="font-size: 18px; font-weight: 600; color: #1D1B16">How do I book?</span><span aria-hidden="true" style="font-size: 26px; font-weight: 400; color: #B5541E; line-height: 1; flex: none" id="faqSign5">+</span></button>
+        <div id="faqA5" data-open="0" style="display:none"><p style="margin: 0; padding: 0 0 22px; font-size: 16px; line-height: 1.65; color: #4a4639; max-width: 720px">Get in touch by phone or email using the contact details below — we'll confirm availability quickly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" style="background: #1D2A22; width: 100%; color: #F5EFE3; position: relative; overflow: hidden">
+    <svg viewBox="0 0 520 470" width="340" height="306" aria-hidden="true" style="position: absolute; top: -40px; right: -30px; opacity: 0.16; pointer-events: none"><g><path d="M470 -10 Q282 211 150 470" stroke="#cdd9c0" stroke-width="2.4" fill="none" stroke-linecap="round"></path><line x1="443" y1="22" x2="424" y2="-9" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="443" y1="22" x2="479" y2="28" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="417" y1="54" x2="396" y2="21" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="417" y1="54" x2="456" y2="60" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="392" y1="87" x2="369" y2="50" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="392" y1="87" x2="434" y2="94" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="367" y1="119" x2="343" y2="81" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="367" y1="119" x2="412" y2="127" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="343" y1="153" x2="317" y2="111" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="343" y1="153" x2="391" y2="161" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="319" y1="186" x2="291" y2="142" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="319" y1="186" x2="371" y2="195" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="296" y1="221" x2="266" y2="174" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="296" y1="221" x2="351" y2="230" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="273" y1="255" x2="242" y2="205" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="273" y1="255" x2="331" y2="265" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="251" y1="290" x2="218" y2="237" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="251" y1="290" x2="312" y2="300" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="230" y1="325" x2="195" y2="270" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="230" y1="325" x2="294" y2="336" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="209" y1="361" x2="173" y2="303" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="209" y1="361" x2="276" y2="372" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="189" y1="397" x2="151" y2="336" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="189" y1="397" x2="259" y2="409" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="169" y1="433" x2="129" y2="370" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><line x1="169" y1="433" x2="243" y2="446" stroke="#cdd9c0" stroke-width="2.4" stroke-linecap="round"></line><path d="M500 120 Q371 257 300 430" stroke="#cdd9c0" stroke-width="1.9" fill="none" stroke-linecap="round"></path><line x1="475" y1="148" x2="461" y2="126" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="475" y1="148" x2="501" y2="152" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="451" y1="176" x2="435" y2="151" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="451" y1="176" x2="480" y2="180" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="428" y1="205" x2="410" y2="178" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="428" y1="205" x2="460" y2="210" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="406" y1="235" x2="387" y2="205" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="406" y1="235" x2="442" y2="240" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="386" y1="266" x2="365" y2="233" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="386" y1="266" x2="424" y2="272" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="366" y1="297" x2="343" y2="262" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="366" y1="297" x2="408" y2="303" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="348" y1="329" x2="323" y2="291" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="348" y1="329" x2="393" y2="336" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="331" y1="362" x2="305" y2="322" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="331" y1="362" x2="379" y2="369" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="315" y1="396" x2="287" y2="353" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line><line x1="315" y1="396" x2="366" y2="403" stroke="#cdd9c0" stroke-width="1.9" stroke-linecap="round"></line></g></svg>
+      <div style="max-width: 1180px; margin: 0 auto; padding: 80px 32px 40px; position: relative; z-index: 1">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+        <div style="flex: 1 1 320px; min-width: 0">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 L22 21 H2 Z" stroke="#e7c9a8" stroke-width="1.6" stroke-linejoin="round"></path><path d="M12 3 L12 21" stroke="#e7c9a8" stroke-width="1.6"></path></svg>
+            <span style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: #F8F4EA">Lena</span>
+          </div>
+          <p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: rgba(245,239,227,0.8); max-width: 360px">An A-frame glamping cabin on Zlatibor. Book your stay and escape into nature.</p>
+        </div>
+        <div style="flex: 0 1 auto">
+          <h3 style="margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #e7c9a8">Contact</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: rgba(245,239,227,0.92)">
+            <span>Phone: 0038125478</span>
+            <span>Email: lenaaframe@gmail.com</span>
+            <span>Instagram: @lena.aframe</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(245,239,227,0.15); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: rgba(245,239,227,0.6)">
+        <span>© 2026 Lena · Zlatibor, Serbia</span>
+        <span>All rights reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" aria-label="Back to top" style="position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border-radius: 999px; background: #B5541E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 900; box-shadow: 0 6px 20px rgba(0,0,0,0.25)">↑</a>
+
+    <div id="lightbox" role="dialog" aria-label="Enlarged image" style="display: none; position: fixed; inset: 0; background: rgba(15,18,15,0.93); align-items: center; justify-content: center; padding: 24px; z-index: 1000" onclick="closeLB()">
+    <button onclick="event.stopPropagation();prevLB()" aria-label="Previous image" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 999px; border: none; background: rgba(255,255,255,0.15); color: #fff; font-size: 26px; cursor: pointer; z-index: 2">‹</button>
+    <button onclick="event.stopPropagation();nextLB()" aria-label="Next image" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 999px; border: none; background: rgba(255,255,255,0.15); color: #fff; font-size: 26px; cursor: pointer; z-index: 2">›</button>
+    <button onclick="event.stopPropagation();closeLB()" aria-label="Close" style="position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 999px; border: none; background: rgba(255,255,255,0.15); color: #fff; font-size: 22px; cursor: pointer; z-index: 2">✕</button>
+    <div onclick="event.stopPropagation();toggleZoom()" style="max-width: 92vw; max-height: 88vh; overflow: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.55)"><img id="lbImg" src="" alt="" style="max-width: 92vw; max-height: 86vh; object-fit: contain; display: block; border-radius: 10px; cursor: zoom-in"></div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var ACCENT = "#B5541E";
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var BOOKED = ["2026-12-31", "2027-01-01", "2027-01-02"];
+  var IMGS = ["images/spavaca.png", "images/dnevni.png", "images/terasa.png", "images/kupatilo.png"];
+  var ALTS = ["Bedroom", "Living room & kitchen", "Terrace with hot tub", "Bathroom"];
+  var SUM = {"selPre": "Selected: ", "selMid": " → ", "startPre": "Check-in: ", "startSuf": " — choose a check-out date", "empty": "Choose a check-in date, then a check-out date"};
+  var MAIL = {"subj": "Booking request — Lena A-frame", "bodyPre": "Hello,\n\nI would like to book a stay.\nCheck-in: ", "bodyMid": "\nCheck-out: ", "bodySuf": "\nNumber of guests: \n\nThank you!"};
+
+  // ---------- season ----------
+  var mo = new Date().getMonth();
+  var winter = (mo === 11 || mo === 0 || mo === 1);
+  var w = document.getElementById('seasonWinter');
+  var s = document.getElementById('seasonSun');
+  if (w) w.style.display = winter ? 'block' : 'none';
+  if (s) s.style.display = winter ? 'none' : 'block';
+
+  // ---------- FAQ ----------
+  window.faqToggle = function(i){
+    var a = document.getElementById('faqA'+i);
+    var sign = document.getElementById('faqSign'+i);
+    if (!a) return;
+    var open = a.style.display !== 'none' && a.style.display !== '';
+    // treat current
+    var isOpen = (a.getAttribute('data-open') === '1');
+    if (isOpen){ a.style.display='none'; a.setAttribute('data-open','0'); if(sign) sign.textContent='+'; }
+    else { a.style.display='block'; a.setAttribute('data-open','1'); if(sign) sign.textContent='–'; }
+    var btn = sign ? sign.closest('button') : null;
+    if (btn) btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+  };
+
+  // ---------- lightbox ----------
+  var lbIndex = null, zoom = false;
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lbImg');
+  function renderLB(){
+    if (lbIndex === null){ if(box) box.style.display='none'; return; }
+    if(box) box.style.display='flex';
+    if(img){
+      img.src = IMGS[lbIndex];
+      img.alt = ALTS[lbIndex] || '';
+      if (zoom){ img.style.cssText = 'width: 150vw; max-width: none; height: auto; display: block; cursor: zoom-out'; }
+      else { img.style.cssText = 'max-width: 92vw; max-height: 86vh; object-fit: contain; display: block; border-radius: 10px; cursor: zoom-in'; }
+    }
+  }
+  window.openLB = function(i){ lbIndex = i; zoom = false; renderLB(); };
+  window.closeLB = function(){ lbIndex = null; zoom = false; renderLB(); };
+  window.nextLB = function(){ if(lbIndex===null) return; lbIndex = (lbIndex+1)%IMGS.length; zoom=false; renderLB(); };
+  window.prevLB = function(){ if(lbIndex===null) return; lbIndex = (lbIndex-1+IMGS.length)%IMGS.length; zoom=false; renderLB(); };
+  window.toggleZoom = function(){ zoom = !zoom; renderLB(); };
+  document.addEventListener('keydown', function(e){
+    if (lbIndex === null) return;
+    if (e.key === 'Escape') closeLB();
+    else if (e.key === 'ArrowRight') nextLB();
+    else if (e.key === 'ArrowLeft') prevLB();
+  });
+
+  // ---------- calendar ----------
+  var now = new Date();
+  var year = now.getFullYear(), month = now.getMonth();
+  var checkIn = null, checkOut = null;
+  function iso(y,m,d){ return y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0'); }
+  window.calPrev = function(){ month--; if(month<0){month=11;year--;} render(); };
+  window.calNext = function(){ month++; if(month>11){month=0;year++;} render(); };
+  window.pickDay = function(isoStr){
+    if(!checkIn || (checkIn && checkOut)){ checkIn=isoStr; checkOut=null; }
+    else if(isoStr>checkIn){ checkOut=isoStr; }
+    else if(isoStr<checkIn){ checkIn=isoStr; }
+    else { checkIn=null; checkOut=null; }
+    render();
+  };
+  function render(){
+    var ml = document.getElementById('monthLabel');
+    if(ml) ml.textContent = MONTHS[month] + ' ' + year;
+    var today = new Date(); today.setHours(0,0,0,0);
+    var first = new Date(year, month, 1);
+    var startDow = (first.getDay()+6)%7;
+    var dim = new Date(year, month+1, 0).getDate();
+    var cells = [];
+    for(var i=0;i<startDow;i++) cells.push(null);
+    for(var d=1;d<=dim;d++) cells.push(d);
+    while(cells.length%7!==0) cells.push(null);
+    var html = '';
+    for(var w2=0; w2<cells.length; w2+=7){
+      html += '<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px">';
+      for(var k=0;k<7;k++){
+        var dd = cells[w2+k];
+        if(dd===null){ html += '<button disabled style="visibility:hidden; aspect-ratio:1/1"></button>'; continue; }
+        var isoStr = iso(year, month, dd);
+        var cd = new Date(year, month, dd); cd.setHours(0,0,0,0);
+        var past = cd < today;
+        var isBooked = BOOKED.indexOf(isoStr) !== -1;
+        var blocked = past || isBooked;
+        var isStart = checkIn===isoStr, isEnd = checkOut===isoStr;
+        var inRange = checkIn && checkOut && isoStr>checkIn && isoStr<checkOut;
+        var selected = isStart || isEnd;
+        var bg='transparent', color = past ? '#cfc8ba' : '#1D1B16', fw='500', deco='none';
+        if(inRange){ bg='#f0ddcb'; }
+        if(selected){ bg=ACCENT; color='#fff'; fw='600'; }
+        if(isBooked){ bg='#f3dede'; color='#b06a6a'; deco='line-through'; }
+        var st = 'width:100%; aspect-ratio:1/1; border:none; border-radius:10px; background:'+bg+'; color:'+color+'; font:inherit; font-weight:'+fw+'; font-size:15px; text-decoration:'+deco+'; cursor:'+(blocked?'not-allowed':'pointer')+'; display:flex; align-items:center; justify-content:center';
+        var onc = blocked ? '' : ' onclick="pickDay(\''+isoStr+'\')"';
+        var dis = blocked ? ' disabled' : '';
+        html += '<button'+dis+onc+' style="'+st+'">'+dd+'</button>';
+      }
+      html += '</div>';
+    }
+    var grid = document.getElementById('calGrid');
+    if(grid) grid.innerHTML = html;
+    var sum = document.getElementById('calSummary');
+    if(sum){
+      if(checkIn && checkOut) sum.textContent = SUM.selPre + checkIn + SUM.selMid + checkOut;
+      else if(checkIn) sum.textContent = SUM.startPre + checkIn + SUM.startSuf;
+      else sum.textContent = SUM.empty;
+    }
+    var mb = document.getElementById('mailtoBtn');
+    if(mb){
+      var body = MAIL.bodyPre + (checkIn||'') + MAIL.bodyMid + (checkOut||'') + MAIL.bodySuf;
+      mb.href = 'mailto:lenaaframe@gmail.com?subject=' + encodeURIComponent(MAIL.subj) + '&body=' + encodeURIComponent(body);
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
